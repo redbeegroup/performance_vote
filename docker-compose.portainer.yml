@@ -1,0 +1,46 @@
+# Stack for Portainer (Stacks -> Add stack -> Repository, compose path docker-compose.portainer.yml).
+# Uses the image published by .github/workflows/docker-image.yml; nothing is built on the host.
+# Set these environment variables on the Portainer stack:
+#   APP_URL            public HTTPS address, e.g. https://performance.corexlab.net (used in invite links)
+#   APP_PORT           host port for the app (NPMPlus forwards to http://<host-ip>:<APP_PORT>)
+#   APP_SECRET         long random text; encrypts the saved SMTP password. Do not change it later
+#   POSTGRES_PASSWORD  database password (database is only reachable inside the stack)
+#   ADMIN_EMAIL        first admin login, created on first start only
+#   ADMIN_PASSWORD     first admin password (8+ characters), used on first start only
+name: performance-vote
+
+services:
+  app:
+    image: ghcr.io/redbeegroup/performance_vote:latest
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://retreat:${POSTGRES_PASSWORD}@db:5432/retreat
+      APP_URL: ${APP_URL}
+      APP_SECRET: ${APP_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: Asia/Yangon
+    ports:
+      - "${APP_PORT:-8095}:3000"
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: retreat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: retreat
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retreat -d retreat"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:

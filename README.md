@@ -29,6 +29,11 @@ docker compose logs -f app
 
 The app applies database changes and loads the starting data (3 companies, 20 groups, 11 C-Suites, 5 rules, 4 prizes) on first start.
 
+### Portainer (image from GitHub)
+
+Every push to `main` runs `.github/workflows/docker-image.yml`, which tests the code and publishes `ghcr.io/redbeegroup/performance_vote:latest`.
+In Portainer add a stack from this repository with compose path `docker-compose.portainer.yml` and set the variables listed at the top of that file. To update, push to `main`, wait for the workflow, then use *Pull and redeploy* on the stack.
+
 ## 2. NPMPlus
 
 | Field | Value |
