@@ -12,7 +12,8 @@ name: performance-vote
 services:
   app:
     image: ghcr.io/redbeegroup/performance_vote:latest
-    pull_policy: always
+    # No forced pull on start: the host uses the image it already has. To update, pull the new image
+    # on the host (Portainer: Images -> pull, or stack -> Pull and redeploy), then redeploy the stack.
     restart: unless-stopped
     depends_on:
       db:
