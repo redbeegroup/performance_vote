@@ -36,7 +36,7 @@ export default function VoteHome() {
           <Link key={p.id} href={`/vote/${p.id}`} className="mt-2 block rounded-2xl border-2 border-gold-500 bg-stage-800 p-4 active:bg-stage-700">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-gold-400">{p.companyName} · {p.groupCode}</p>
+                <p className="text-xs font-semibold text-gold-400">{p.companyName}</p>
                 <p className="truncate text-lg font-bold">{p.groupName}</p>
                 {p.performanceTitle && <p className="text-sm text-slate-300">{p.performanceTitle}</p>}
               </div>
@@ -54,7 +54,7 @@ export default function VoteHome() {
             {rest.filter((p) => p.companyName === c).map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">{p.groupName} <span className="text-xs font-normal text-slate-500">{p.groupCode !== p.groupName && p.groupCode}</span></p>
+                  <p className="truncate font-semibold">{p.groupName}</p>
                   {p.performanceTitle && <p className="truncate text-xs text-slate-400">{p.performanceTitle}</p>}
                 </div>
                 <Badge p={p} max={max} />

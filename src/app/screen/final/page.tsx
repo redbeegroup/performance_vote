@@ -37,7 +37,7 @@ export default function Final() {
                   {s.winners.map((w) => (
                     <div key={w.groupCode}>
                       <p className={`font-bold leading-[1.1] ${grand ? 'text-[7vw]' : s.winners.length > 1 ? 'text-[2.6vw]' : 'text-[3.6vw]'}`}>{w.groupName}</p>
-                      <p className={`text-gold-300 ${grand ? 'text-[2vw]' : 'text-[1.3vw]'}`}>{[grand ? w.companyName : '', w.groupCode !== w.groupName ? w.groupCode : ''].filter(Boolean).join(' · ')}</p>
+                      {grand && <p className="text-[2vw] text-gold-300">{w.companyName}</p>}
                       {w.performanceTitle && <p className={`mt-[0.5vh] text-slate-200 ${grand ? 'text-[2.6vw]' : 'text-[1.5vw]'}`}>{w.performanceTitle}</p>}
                       <p className={`mt-[1vh] tabular-nums ${grand ? 'text-[2.6vw]' : 'text-[1.7vw]'}`}><b>{w.total}</b> <span className="text-slate-400">marks</span></p>
                     </div>

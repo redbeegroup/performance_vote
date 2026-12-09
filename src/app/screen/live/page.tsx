@@ -21,7 +21,7 @@ export default function Live() {
         ) : data.open.map((p) => (
           <section key={p.id} className="rise w-full">
             <p className="inline-block rounded-full bg-emerald-500 px-[2vw] py-[0.6vh] text-[1.6vw] font-bold uppercase tracking-widest text-stage-950">Voting open now</p>
-            <p className="mt-[3vh] text-[2.2vw] font-semibold text-gold-400">{p.companyName} · {p.groupCode}</p>
+            <p className="mt-[3vh] text-[2.2vw] font-semibold text-gold-400">{p.companyName}</p>
             <h1 className="text-[7vw] font-bold leading-[1.05]">{p.groupName}</h1>
             {p.performanceTitle && <p className="mt-[1.5vh] text-[3vw] text-slate-200">{p.performanceTitle}</p>}
             <div className="mx-auto mt-[5vh] w-[60vw]">

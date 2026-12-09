@@ -41,7 +41,7 @@ export default function Ballot({ params }: { params: Promise<{ id: string }> }) 
     <main className="mx-auto max-w-md px-4 pb-40 pt-4">
       <Link href="/vote" className="text-sm font-semibold text-slate-400">&larr; All groups</Link>
       <header className="mt-3 rounded-2xl bg-stage-800 p-4">
-        <p className="text-xs font-semibold text-gold-400">{p.companyName} · {p.groupCode}</p>
+        <p className="text-xs font-semibold text-gold-400">{p.companyName}</p>
         <h1 className="text-2xl font-bold leading-tight">{p.groupName}</h1>
         {p.performanceTitle && <p className="mt-1 text-slate-300">{p.performanceTitle}</p>}
       </header>
