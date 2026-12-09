@@ -37,6 +37,7 @@ const mailText = async (id) => (await (await fetch(`${MAIL}/api/v1/message/${id}
   await ap.waitForURL('**/admin/control');
   ok('admin signs in and lands on voting control');
   await must(admin, 'POST', 'admin/reset-votes', { confirm: 'RESET' });
+  await must(admin, 'POST', 'admin/control', { action: 'showMarks', value: false });
 
   // --- SMTP setup and test
   await must(admin, 'PUT', 'admin/smtp', { host: 'mailpit', port: 1025, security: 'none', username: '', password: '', fromName: 'Retreat Voting', fromEmail: 'voting@example.com' });
@@ -216,6 +217,16 @@ const mailText = async (id) => (await (await fetch(`${MAIL}/api/v1/message/${id}
   await pp.goto(`${BASE}/screen/final`); await pp.getByText('Company prizes').waitFor();
   await pp.screenshot({ path: `${OUT}/14-projector-final-hidden.png` });
   await must(admin, 'POST', 'admin/control', { action: 'revealNext' });
+  fin = await must(admin, 'GET', 'admin/screen/final');
+  assert.equal(fin.showMarks, false, 'marks hidden by default');
+  assert.ok(fin.slots.filter((x) => x.revealed).every((x) => x.winners.every((w) => w.total === null)), 'no marks sent while hidden');
+  await pp.getByText('CCI-1').first().waitFor({ timeout: 8000 }); await pp.waitForTimeout(1200);
+  assert.equal(await pp.getByText('marks', { exact: true }).count(), 0, 'no marks on screen while hidden');
+  await pp.screenshot({ path: `${OUT}/14b-projector-final-marks-hidden.png` });
+  await must(admin, 'POST', 'admin/control', { action: 'showMarks', value: true });
+  fin = await must(admin, 'GET', 'admin/screen/final');
+  assert.equal(fin.slots.find((x) => x.revealed).winners[0].total, 36, 'marks shown after the toggle');
+  ok('final screen hides marks by default; the admin toggle shows them');
   await must(admin, 'POST', 'admin/control', { action: 'revealNext' });
   await pp.getByText('Shared prize').waitFor({ timeout: 8000 }); await pp.waitForTimeout(1200);
   await pp.screenshot({ path: `${OUT}/15-projector-final-two-revealed.png` });

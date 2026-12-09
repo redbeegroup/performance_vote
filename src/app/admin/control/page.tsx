@@ -4,7 +4,7 @@ import { Page, Status } from '@/components/Crud';
 import { api, usePoll } from '@/lib/client';
 
 type P = { id: number; groupCode: string; groupName: string; performanceTitle: string; companyName: string; votingStatus: string; expected: number; voted: number; missing: string[] };
-type Data = { performers: P[]; singleOpen: boolean; projector: { view: string; companyId: number | null; step: number }; companies: { id: number; name: string }[]; reveal: { title: string; step: number; max: number; prizes: string[] } };
+type Data = { performers: P[]; singleOpen: boolean; showMarks: boolean; projector: { view: string; companyId: number | null; step: number }; companies: { id: number; name: string }[]; reveal: { title: string; step: number; max: number; prizes: string[] } };
 
 export default function Control() {
   const { data, reload, error } = usePoll<Data>('admin/control', 2000);
@@ -64,6 +64,7 @@ export default function Control() {
           })}
           <button aria-pressed={projector.view === 'grand'} className={projector.view === 'grand' ? 'btn-gold' : 'btn-ghost'} onClick={() => act({ action: 'projector', view: 'grand' })}>Grand Prize</button>
         </div>
+        <label className="mt-4 flex items-center gap-2 text-sm font-medium"><input type="checkbox" className="h-4 w-4" checked={data.showMarks} onChange={(e) => act({ action: 'showMarks', value: e.target.checked })} /> Show marks on the final result screen <span className="font-normal text-slate-500">(off: only the winners' names are shown)</span></label>
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-4">
           <div className="mr-auto">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Showing</p>

@@ -2,9 +2,9 @@
 import { FullscreenButton } from '@/components/FullscreenButton';
 import { usePoll } from '@/lib/client';
 
-type W = { groupCode: string; groupName: string; performanceTitle: string; companyName: string; total: number };
+type W = { groupCode: string; groupName: string; performanceTitle: string; companyName: string; total: number | null };
 type Slot = { prize: string; presenter: string; revealed: boolean; winners: W[] };
-type Data = { view: string; title: string; step: number; max: number; slots: Slot[] };
+type Data = { showMarks: boolean; view: string; title: string; step: number; max: number; slots: Slot[] };
 
 export default function Final() {
   const { data } = usePoll<Data>('admin/screen/final', 1500);
@@ -39,10 +39,10 @@ export default function Final() {
                       <p className={`font-bold leading-[1.1] ${grand ? 'text-[7vw]' : s.winners.length > 1 ? 'text-[2.6vw]' : 'text-[3.6vw]'}`}>{w.groupName}</p>
                       {grand && <p className="text-[2vw] text-gold-300">{w.companyName}</p>}
                       {w.performanceTitle && <p className={`mt-[0.5vh] text-slate-200 ${grand ? 'text-[2.6vw]' : 'text-[1.5vw]'}`}>{w.performanceTitle}</p>}
-                      <p className={`mt-[1vh] tabular-nums ${grand ? 'text-[2.6vw]' : 'text-[1.7vw]'}`}><b>{w.total}</b> <span className="text-slate-400">marks</span></p>
+                      {w.total !== null && <p className={`mt-[1vh] tabular-nums ${grand ? 'text-[2.6vw]' : 'text-[1.7vw]'}`}><b>{w.total}</b> <span className="text-slate-400">marks</span></p>}
                     </div>
                   ))}
-                  {s.winners.length > 1 && <p className="text-[1.2vw] uppercase tracking-widest text-slate-400">Shared prize, equal marks</p>}
+                  {s.winners.length > 1 && <p className="text-[1.2vw] uppercase tracking-widest text-slate-400">Shared prize{data.showMarks ? ', equal marks' : ''}</p>}
                   {s.presenter && <p className="text-[1.3vw] text-slate-400">Presented by {s.presenter}</p>}
                 </div>
               )}

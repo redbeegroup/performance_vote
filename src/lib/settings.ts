@@ -8,6 +8,7 @@ const defaults = {
   smtp: { host: '', port: 587, security: 'starttls', username: '', passwordEnc: '', fromName: 'Retreat Performance Voting', fromEmail: '' } as Smtp,
   projector: { view: 'company', companyId: null, step: 0 } as Projector,
   singleOpen: true as boolean,
+  showMarks: false as boolean, // marks on the final result screen; hidden unless the admin turns them on
 };
 type Keys = keyof typeof defaults;
 

@@ -242,8 +242,8 @@ export async function adminApi(method: string, path: string[], req: Request) {
 
     // ---- Voting control and projector
     case 'GET control': {
-      const [rows, singleOpen, projector, companies, reveal] = await Promise.all([progress(), getSetting('singleOpen'), getSetting('projector'), db.company.findMany({ orderBy: { sortOrder: 'asc' } }), revealSlots()]);
-      return json({ performers: rows, singleOpen, projector: { ...projector, companyId: projector.companyId ?? companies[0]?.id ?? null }, companies, reveal: { title: reveal.title, step: Math.min(reveal.step, reveal.slots.length), max: reveal.slots.length, prizes: reveal.slots.map((s) => s.prize.name) } });
+      const [rows, singleOpen, showMarks, projector, companies, reveal] = await Promise.all([progress(), getSetting('singleOpen'), getSetting('showMarks'), getSetting('projector'), db.company.findMany({ orderBy: { sortOrder: 'asc' } }), revealSlots()]);
+      return json({ performers: rows, singleOpen, showMarks, projector: { ...projector, companyId: projector.companyId ?? companies[0]?.id ?? null }, companies, reveal: { title: reveal.title, step: Math.min(reveal.step, reveal.slots.length), max: reveal.slots.length, prizes: reveal.slots.map((s) => s.prize.name) } });
     }
     case 'POST control': {
       const action = b.action;
@@ -256,6 +256,7 @@ export async function adminApi(method: string, path: string[], req: Request) {
         } else if (action === 'close') await db.performer.update({ where: { id: pid }, data: { votingStatus: 'closed', closedAt: new Date() } });
         else await db.performer.update({ where: { id: pid }, data: { votingStatus: 'pending', openedAt: null, closedAt: null } });
       } else if (action === 'singleOpen') await setSetting('singleOpen', !!b.value);
+      else if (action === 'showMarks') await setSetting('showMarks', !!b.value);
       else if (action === 'projector') {
         const view = b.view === 'grand' ? 'grand' : 'company';
         await setSetting('projector', { view, companyId: view === 'company' ? int(b.companyId, 'Company', 1) : null, step: 0 });
@@ -271,10 +272,10 @@ export async function adminApi(method: string, path: string[], req: Request) {
       return json({ open: rows.filter((p) => p.votingStatus === 'open').map(({ missing, ...p }) => p), closed: rows.filter((p) => p.votingStatus === 'closed').length, total: rows.length });
     }
     case 'GET screen/final': {
-      const r = await revealSlots();
+      const [r, showMarks] = await Promise.all([revealSlots(), getSetting('showMarks')]);
       const step = Math.min(r.step, r.slots.length);
       // Winners are only sent for prizes that have been revealed, so nothing leaks through the browser.
-      return json({ view: r.view, title: r.title, step, max: r.slots.length, slots: r.slots.map((s, i) => ({ prize: s.prize.name, presenter: s.prize.presenter, revealed: i < step, winners: i < step ? s.winners.map((w) => ({ groupCode: w.groupCode, groupName: w.groupName, performanceTitle: w.performanceTitle, companyName: w.companyName, total: w.total })) : [] })) });
+      return json({ view: r.view, title: r.title, step, max: r.slots.length, showMarks, slots: r.slots.map((s, i) => ({ prize: s.prize.name, presenter: s.prize.presenter, revealed: i < step, winners: i < step ? s.winners.map((w) => ({ groupCode: w.groupCode, groupName: w.groupName, performanceTitle: w.performanceTitle, companyName: w.companyName, total: showMarks ? w.total : null })) : [] })) });
     }
 
     // ---- Results

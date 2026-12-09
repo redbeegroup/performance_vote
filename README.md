@@ -64,7 +64,7 @@ Local address: `http://<docker-host-ip>:8080`. WebSocket support is not needed.
 | Open voting when a performance ends, close it after the voting window | *Voting control* |
 | See who has not voted yet | *Voting control*, "Show N not voted" |
 | Check totals, ranking, voter-by-group table, download Excel | *Results* (admin only) |
-| Announce winners | Projector: *Final result screen*. On *Voting control* choose a company or Grand Prize, then reveal one prize at a time |
+| Announce winners | Projector: *Final result screen*. On *Voting control* choose a company or Grand Prize, then reveal one prize at a time. Marks are hidden on this screen unless you tick "Show marks on the final result screen" |
 
 ## Rules built in
 
